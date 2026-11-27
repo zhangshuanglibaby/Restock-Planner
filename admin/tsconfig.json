@@ -1,0 +1,16 @@
+{ /* 配置只检查浏览器侧的 TypeScript 和 Vue 文件。 */
+  "compilerOptions": { /* 采用 Vite 推荐的现代模块解析。 */
+    "target": "ES2022", /* 编译目标与现代浏览器一致。 */
+    "module": "ESNext", /* 保留 ES 模块供 Vite 处理。 */
+    "moduleResolution": "Bundler", /* 让类型解析遵循前端打包器。 */
+    "lib": ["ES2022", "DOM"], /* 为脚本提供浏览器类型。 */
+    "strict": true, /* 及早发现不安全的类型假设。 */
+    "skipLibCheck": true, /* 避免检查第三方声明文件。 */
+    "allowImportingTsExtensions": true, /* 兼容 Vite 的模块导入约定。 */
+    "resolveJsonModule": true, /* 允许导入 JSON 模块。 */
+    "isolatedModules": true, /* 每个模块均可独立处理。 */
+    "noEmit": true, /* 构建由 Vite 产出，类型检查不输出文件。 */
+    "types": ["vite/client"] /* 提供 Vite 浏览器环境类型。 */
+  }, /* 结束编译器配置。 */
+  "include": ["src/**/*.ts", "src/**/*.vue"] /* 只检查本任务创建的前端源码。 */
+} /* 结束配置。 */

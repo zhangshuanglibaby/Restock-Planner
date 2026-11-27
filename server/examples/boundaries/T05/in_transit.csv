@@ -1,0 +1,2 @@
+transit_id,sku_code,units,expected_arrival_date,transit_status
+TR-T05,DEMO-BASE,10,2026-11-27,confirmed

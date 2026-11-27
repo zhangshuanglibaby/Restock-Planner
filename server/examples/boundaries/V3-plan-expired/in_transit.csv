@@ -1,0 +1,2 @@
+transit_id,sku_code,units,expected_arrival_date,transit_status
+TR-V3-plan-expired,DEMO-BASE,60,2026-11-19,confirmed

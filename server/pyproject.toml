@@ -1,0 +1,30 @@
+[build-system] # 指定打包工具的配置区域。
+requires = ["setuptools>=75"] # 声明构建项目需要 setuptools。
+build-backend = "setuptools.build_meta" # 使用标准 setuptools 构建后端。
+[project] # 声明后端项目和运行依赖。
+name = "replenishment-server" # 指定项目包名称。
+version = "0.1.0" # 指定当前基础设施版本。
+requires-python = ">=3.12" # 限定经过支持的 Python 版本。
+dependencies = [ # 列出运行服务必须安装的依赖。
+  "fastapi>=0.115,<1", # 提供 HTTP 路由和请求验证。
+  "uvicorn>=0.34,<1", # 提供 ASGI 服务进程。
+  "sqlalchemy>=2.0,<3", # 提供数据库 ORM 及连接管理。
+  "psycopg[binary]>=3.2,<4", # 提供 PostgreSQL 驱动。
+  "alembic>=1.15,<2", # 提供数据库版本迁移。
+  "pydantic-settings>=2.8,<3", # 从环境读取受约束配置。
+  "pwdlib[argon2]>=0.2,<1", # 使用 Argon2 保存密码哈希。
+  "itsdangerous>=2.2,<3", # 对会话凭据签名并校验期限。
+  "python-multipart>=0.0.20,<1", # 解析包含五份 CSV 的 multipart 表单。
+  "openpyxl>=3.1.5,<4", # 安全读取和生成单文件 XLSX 工作簿。
+  "pgvector>=0.4,<1", # 以 PostgreSQL 原生向量列保存并检索语义片段。
+  "httpx>=0.27,<1", # 使用超时受控的 HTTP 客户端调用向量和千问通用模型。
+  "langgraph>=1.2,<2", # 编排每轮重新查询事实的只读问答节点。
+  "anyio>=4,<5", # 客户端断连时保护异步 SSE 终态持久化。
+  "mcp>=1.30,<2", # 使用官方 MCP Python SDK 建立本地只读 stdio 接口。
+] # 结束运行依赖清单。
+[project.optional-dependencies] # 划分仅测试时安装的依赖。
+test = ["pytest>=8,<10", "httpx>=0.27,<1"] # 提供接口测试客户端和断言工具。
+[tool.pytest.ini_options] # 定义测试执行位置。
+testpaths = ["tests"] # 只收集本任务的自动化测试。
+[tool.setuptools.packages.find] # 指定可安装的 Python 包。
+include = ["app*"] # 只包含服务端应用代码。

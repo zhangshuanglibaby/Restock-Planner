@@ -1,0 +1,18 @@
+services: # 定义本地开发依赖服务。
+  db: # 启动包含 pgvector 的 PostgreSQL 数据库。
+    image: pgvector/pgvector:pg16 # 使用带 vector 扩展的 PostgreSQL 16 镜像。
+    environment: # 从环境变量获取本地演示数据库配置。
+      POSTGRES_USER: ${POSTGRES_USER:?请设置 POSTGRES_USER} # 数据库登录账号不写死在仓库。
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请设置 POSTGRES_PASSWORD} # 数据库密码不写死在仓库。
+      POSTGRES_DB: ${POSTGRES_DB:?请设置 POSTGRES_DB} # 为开发库指定名称。
+    ports: # 仅对本机开放数据库端口。
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432" # 防止局域网访问开发数据库。
+    volumes: # 将数据放入持久化命名卷。
+      - postgres_data:/var/lib/postgresql/data # 重启容器不会丢失数据。
+    healthcheck: # 只有数据库可接受连接才视为健康。
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"] # 使用容器内真实账号检查。
+      interval: 5s # 每五秒检查一次。
+      timeout: 3s # 单次检查超时三秒。
+      retries: 12 # 给首次初始化足够时间。
+volumes: # 声明持久化数据库卷。
+  postgres_data: {} # Docker 自动创建并复用此卷。

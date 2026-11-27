@@ -1,0 +1,522 @@
+/* 第九步：沿用既有语义变量，只为登录和受保护布局增加必要排版。 */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.login-page { box-sizing: border-box; height: 100vh; height: 100dvh; margin: 0; padding: 0; overflow: hidden; background: #fff; } /* 去掉页面背景图，整屏不滚动。 */
+.login-box { box-sizing: border-box; width: 100%; height: 100%; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); } /* 全屏两列，左四成、右六成。 */
+.login-banner { position: relative; box-sizing: border-box; min-width: 0; height: 100%; padding: 40px 48px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; overflow: hidden; border-radius: 0 14px 14px 0; background: url('../assets/images/bg-curcle.png') bottom right / cover no-repeat, linear-gradient(140deg, var(--brand-700), var(--brand-50)); color: #fff; } /* 光圈铺在渐变之上，透明处仍露出品牌渐变。 */
+.login-banner-img { position: relative; z-index: 1; width: min(92%, 560px); max-height: 62%; object-fit: contain; } /* 插画盖在光圈背景之上，仍完整落在左列内。 */
+.login-banner-copy { position: relative; z-index: 1; max-width: 520px; text-align: center; } /* 标题在插画上方，加宽以免放大后换行。 */
+.login-brand { font-size: clamp(1.7rem, 2.6vw, 2.35rem); font-weight: 750; line-height: 1.35; color: #fff; } /* 左侧白字品牌名，比原先略大。 */
+.login-banner-copy p { margin: 8px 0 0; color: rgb(255 255 255 / 86%); font-size: clamp(.9rem, 1.1vw, 1.05rem); line-height: 1.5;text-align: left; } /* 副标题略淡，贴近品牌名。 */
+.login-panel { box-sizing: border-box; min-width: 0; height: 100%; padding: 32px; display: grid; place-items: center; background: #fff url('../assets/images/logo-bg.png') center / cover no-repeat; } /* 右侧白底铺底图，表单在列内居中。 */
+.login-panel-body { width: min(100%, 400px); } /* 表单宽度固定，相对右列水平居中。 */
+.login-panel h1 { margin: 0 0 4px; font-size: clamp(1.55rem, 2vw, 1.9rem); } /* 欢迎标题从卡片顶部开始。 */
+.login-panel .muted { margin: 0; } /* 说明紧随标题。 */
+.login-form { display: grid; gap: 10px; margin-top: 22px; } /* 表单占满右侧可用宽度，间距略收以适配矮盒。 */
+.login-form .login-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } /* 视觉贴近示例，屏幕阅读器仍有标签。 */
+.login-form .el-input__wrapper { min-height: 48px; padding: 0 16px; border-radius: 10px; } /* 输入框宽且高，前后图标有呼吸空间。 */
+.login-form .el-input__prefix { margin-right: 10px; color: var(--text-secondary); } /* 输入图标不与文字挤在一起。 */
+.login-form .el-input__suffix { margin-left: 8px; } /* 显隐密码按钮靠右对齐。 */
+.login-visibility { display: inline-grid; place-items: center; width: 36px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); cursor: pointer; } /* 可用键盘切换且不触发表单提交。 */
+.login-visibility:hover { color: var(--brand-700); }
+.login-visibility:disabled { cursor: not-allowed; opacity: .6; }
+.login-submit.el-button:not(.is-disabled) { --el-button-text-color: var(--surface); width: 100%; height: 48px; margin-top: 18px; border-radius: 10px; color: var(--surface); font-size: 1.05rem; font-weight: 700; letter-spacing: .18em; } /* 登录按钮单独用白字，字距略加宽。 */
+.login-submit.el-button.is-disabled { width: 100%; height: 48px; margin-top: 18px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; letter-spacing: .18em; } /* 提交中保留大小与字距，禁用态仍使用可读的主题文字色。 */
+.login-error { padding: 10px 12px; border: 1px solid var(--risk-border); border-radius: 8px; background: var(--risk-bg); color: var(--risk-text); } /* 错误同时用文字和独立颜色提示。 */
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 88px minmax(0, 1fr); padding-left: 24px; background: url('../assets/images/layout-bg.png') center / cover no-repeat fixed; background-origin: border-box; } /* 整页底图仍铺满通屏；侧栏离左缘留出一截，避免菜单贴边。 */
+.app-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-sizing: border-box; width: min(100%, calc(1100px + 2 * clamp(16px, 4vw, 56px))); margin-inline: auto; min-height: 72px; padding: 16px clamp(16px, 4vw, 56px); background: transparent; color: var(--text-primary); } /* 顶栏内宽与主内容 1100px 对齐，无下边框，露出 layout 底图。 */
+.app-brand { color: var(--text-primary); font-size: 1.1rem; } /* 顶栏品牌名使用深色字。 */
+.app-account { color: var(--text-primary); } /* 顶栏账号同样用深色字。 */
+.app-body { min-width: 0; display: flex; flex-direction: column; background: transparent; } /* 右侧区域不遮挡底图。 */
+.app-nav { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; min-height: 0; padding: 22px 8px; display: flex; flex-direction: column; align-items: stretch; gap: 10px; overflow-y: auto; background: transparent; } /* 侧栏透明无右边框，内容超高时自身滚动。 */
+.app-nav-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 4px; border-radius: 10px; color: var(--text-primary); font-size: 11px; text-align: center; text-decoration: none; } /* 未激活菜单用深色字，图标与文字同列。 */
+.app-nav-link svg { flex: none; } /* 导航图标不随文字收缩。 */
+.app-nav-link:hover { background: var(--surface-selected); color: var(--brand-800); } /* 悬停浅底高亮。 */
+.app-nav-link.router-link-exact-active, .app-nav-link.router-link-exact-active:hover { background: linear-gradient(140deg, var(--brand-500), var(--brand-700)); color: #fff; } /* 当前页渐变底与白字；图标继承 currentColor。 */
+.app-nav-logout { width: 100%; margin-top: auto; border: 0; background: transparent; color: var(--risk-text); font: inherit; font-size: 11px; cursor: pointer; } /* 退出入口固定红色字，压在侧栏底部。 */
+.app-nav-logout:hover { background: var(--risk-bg); color: var(--risk-text); }
+.app-nav-logout:disabled { opacity: .65; cursor: not-allowed; }
+.app-content { flex: 1; min-width: 0; padding: 8px clamp(16px, 4vw, 56px); background: transparent; } /* 主区透明，业务卡片浮在底图之上。 */
+.app-content > * { width: min(100%, 1100px); margin-inline: auto; } /* 主内容区所有直接子元素居中展示，最大宽度统一为 1100px。 */
+.workspace-panel { max-width: 100%; padding: 18px 28px 28px; border-radius: 12px; background: transparent; } /* 外层透明，露出 layout 底图，内容卡片自行浮起。 */
+.workspace-home, .documents-page, .reviews-page { padding: 18px 4px 32px; } /* 外层已有内容区留白，收紧自身左右内边距让卡片和表格更宽。 */
+.current-batch { font-weight: 650; color: var(--brand-800); } /* 批次名称与日期并排展示。 */
+.imports-page { width: 100%; max-width: 1100px; margin-inline: auto; padding-bottom: 28px; } /* 上传与历史批次共享居中主内容。 */
+.imports-heading { margin-bottom: 24px; } /* 标题与上传操作错开。 */
+.imports-heading .workspace-head-copy { margin-bottom: 14px; } /* 标题块与导入步骤分开。 */
+.imports-step { color: var(--brand-700); font-size: .78rem; font-weight: 750; letter-spacing: .05em; } /* 卡片内步骤用深绿，保证白底可读。 */
+.imports-upload-card { padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 28px) 24px; } /* 上传卡内部自带内边距，不依赖独立轮廓。 */
+.imports-panel-head, .imports-history-head { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 16px; } /* 标题与次级操作分列。 */
+.imports-panel-head h2 { margin: 2px 0 0; color: var(--text-primary); font-size: 1.24rem; font-weight: 700; } /* 上传区主标题。 */
+.imports-panel-head .muted { margin-top: 8px; max-width: 42rem;font-size: 14px; } /* 功能说明靠近标题。 */
+.imports-template-btn.el-button, .imports-refresh-btn.el-button, .imports-check-btn.el-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 15px; border: 1px solid #cfe0d6; border-radius: 9px; background: var(--surface); color: var(--text-primary); font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background .16s ease, border-color .16s ease, color .16s ease; } /* 模板、刷新和检查按钮与复核导出按钮一致。 */
+.imports-template-btn.el-button:hover:not(.is-disabled), .imports-refresh-btn.el-button:hover:not(.is-disabled), .imports-check-btn.el-button:hover:not(.is-disabled) { border-color: var(--brand-600); background: #f1fbf6; color: var(--brand-800); }
+.imports-template-btn.el-button.is-disabled, .imports-refresh-btn.el-button.is-disabled, .imports-check-btn.el-button.is-disabled { border-color: #e2ebe6; background: var(--disabled-bg); color: var(--text-disabled); cursor: not-allowed; }
+.imports-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 仍保留可访问的原生文件输入。 */
+.imports-dropzone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 248px; margin-top: 22px; padding: 36px 20px 28px; border: 1.5px dashed #9DC5B0; border-radius: 16px; background: radial-gradient(ellipse at center, #EFFFF7 0%, #F7FCF9 55%, #FFFFFF 100%); text-align: center; cursor: pointer; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease; } /* 大上传区使用浅绿晕染与虚线边框。 */
+.imports-dropzone:hover, .imports-dropzone.is-dragging, .imports-dropzone:focus-visible { border-color: var(--brand-600); background: radial-gradient(ellipse at center, #E3FBEF 0%, #F1FBF6 55%, #FFFFFF 100%); box-shadow: inset 0 0 0 1px rgb(3 178 103 / 12%); } /* 所有操作方式共享清晰反馈。 */
+.imports-dropzone[aria-disabled='true'] { opacity: .7; cursor: not-allowed; } /* 上传时不允许替换文件。 */
+.imports-dropzone.has-file { border-style: solid; border-color: var(--brand-600); background: #F1FBF6; } /* 文件已选中与未选择状态区分。 */
+.imports-upload-icon { position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; color: var(--brand-700); background: var(--surface); border: 1px solid #D7EBE0; box-shadow: 0 8px 20px rgb(2 128 74 / 8%); } /* 文档图标底板。 */
+.imports-upload-sheet { color: var(--brand-700); } /* 工作簿图标沿用品牌绿。 */
+.imports-upload-badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; color: #fff; background: var(--brand-600); border: 2px solid #fff; box-shadow: 0 4px 10px rgb(2 128 74 / 18%); } /* 右下角云上传角标。 */
+.imports-dropzone strong { max-width: 100%; margin-top: 4px; overflow-wrap: anywhere; color: var(--text-primary); font-size: 1.12rem; font-weight: 700; } /* 长文件名在窄屏换行。 */
+.imports-dropzone .muted { max-width: 28rem; font-size: 13px; } /* 副文案略收窄便于扫读。 */
+.imports-drop-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; } /* 约束标签居中排布。 */
+.imports-drop-tags span { padding: 5px 11px; border-radius: 999px; background: #EEF3F0; color: #5B7166; font-size: 12px; font-weight: 550; } /* 浅灰胶囊标签。 */
+.imports-remove-file { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 5px 10px; border: 1px solid #D5E2DA; border-radius: 8px; color: var(--text-secondary); background: var(--surface); cursor: pointer; } /* 移除选中工作簿，不嵌套在选择文件的落点中。 */
+.imports-remove-file:disabled { cursor: not-allowed; opacity: .65; } /* 上传中禁止改变文件。 */
+.imports-sheets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 4px; } /* 数据类别如标签概览，不铺满屏幕。 */
+.imports-sheets-label { margin-right: 4px; color: var(--text-secondary); font-size: .88rem; } /* 工作表信息不抢操作焦点。 */
+.imports-sheet { padding: 5px 10px; border: 1px solid #DCE7E1; border-radius: 999px; color: var(--text-secondary); background: #F7FAF8; font-size: .82rem; } /* 概括五类业务输入。 */
+.imports-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 18px; } /* 新版批次仅输入名称与快照日期，不出现安全天数。 */
+.imports-field { min-width: 0; } /* 字段在窄列内收缩。 */
+.imports-date-hint { margin: 5px 0 0; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; } /* 日期识别说明在窄屏内换行。 */
+.imports-fields .workspace-filter-field > label { margin: 0; color: inherit; font-size: inherit; font-weight: inherit; line-height: 1.3; } /* 覆盖全局 label 14px，保持与筛选字段一致。 */
+.imports-field-label { display: flex; align-items: center; gap: 4px; min-height: 18px; color: var(--text-secondary); font-size: 12px; font-weight: 600; } /* 帮助按钮与字段标签靠近。 */
+.imports-field-label label { cursor: default; font-size: inherit; font-weight: inherit; color: inherit; } /* 标签只对应真正的输入框。 */
+.imports-help { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; color: #7C9286; background: transparent; cursor: pointer; } /* 点击式说明兼顾触控与键盘。 */
+.imports-help:hover, .imports-help[aria-expanded='true'] { color: var(--brand-700); background: #E9FAF1; } /* 激活态与品牌主题一致。 */
+.imports-help:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } /* 键盘使用者能定位说明入口。 */
+.imports-help-popover.el-popper { --el-popover-bg-color: var(--surface); --el-bg-color-overlay: var(--surface); background-color: var(--surface); color: var(--text-primary); border: 2px solid var(--border-strong); border-radius: 8px; box-shadow: 0 12px 32px rgb(24 43 35 / 14%); } /* 白底帮助说明加清晰边框，避免与页面内容混淆。 */
+.imports-help-popover.el-popper .el-popper__arrow::before { background-color: var(--surface); border-color: var(--border-strong); } /* 箭头沿用说明面板的实色背景和边框。 */
+.imports-help-content strong { display: block; margin-bottom: 6px; } /* 帮助标题与正文分开。 */
+.imports-help-content p { margin: 0 0 8px; color: var(--text-secondary); font-size: 13px; line-height: 1.5; } /* 帮助正文可读。 */
+.imports-help-content p:last-child { margin-bottom: 0; }
+.imports-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; margin: 0; padding: 14px 16px; list-style: none; border: 1px solid #E2ECE6; border-radius: 12px; background: #F8FBFA; } /* 页头展示完整导入流程。 */
+.imports-flow li { display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary); font-size: 13px; font-weight: 550; } /* 每步文字与编号同行。 */
+.imports-flow-index { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--brand-600); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; } /* 绿色编号块。 */
+.imports-flow-arrow { flex: none; color: #9BB0A5; } /* 步骤之间的箭头弱化。 */
+.imports-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 14px; } /* 检查与确认并排，说明跟右侧。 */
+.imports-check-btn.el-button { min-height: 40px; font-size: 13.5px; } /* 保留导出按钮配色，同时与确认导入的高度和字号一致。 */
+.imports-confirm-btn.el-button:not(.is-disabled) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 24px; border: 1px solid var(--brand-700); border-radius: 10px; background: var(--brand-700); color: #fff; font-size: 13.5px; font-weight: 650; white-space: nowrap; box-shadow: 0 3px 10px rgb(2 128 74 / 18%); cursor: pointer; transition: background .16s ease, border-color .16s ease; } /* 确认按钮与复核搜索按钮一致。 */
+.imports-confirm-btn.el-button:hover:not(.is-disabled) { border-color: var(--brand-800); background: var(--brand-800); color: #fff; }
+.imports-confirm-btn.el-button.is-disabled { min-height: 40px; padding: 0 24px; border-radius: 10px; gap: 6px; font-size: 13.5px; font-weight: 650; }
+.imports-actions-hint { margin: 0; color: #6B8075; font-size: 12.5px; line-height: 1.4; } /* 检查/导入边界说明。 */
+.imports-positive { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; color: var(--success-text); background: var(--success-bg); font-size: 13px; } /* 成功使用文字与独立语义色。 */
+.imports-next { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; padding: 18px 20px; border: 1px solid var(--success-border); border-radius: 10px; background: var(--success-bg); font-size: 13px; } /* 正式导入成功后将反馈与下一步操作合并展示。 */
+.imports-next p { margin: 0; color: var(--text-secondary); } /* 下一步说明不盖过操作按钮。 */
+.imports-next-link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 7px; color: #fff; background: var(--action-bg); font-size: 14px; font-weight: 500; text-decoration: none; } /* 复用已有高对比度品牌操作色。 */
+.imports-next-link:hover { background: var(--action-hover); } /* 鼠标悬停有明确反馈。 */
+.imports-result { margin-top: 18px; padding-top: 8px; border-top: 1px solid #E8EFEA; } /* 统计和问题列表排列在操作后。 */
+.imports-result h3 { margin: 14px 0 10px; font-size: 14px; } /* 结果区块标题更紧凑。 */
+.imports-result-table { border: 1px solid #E8EFEA; border-radius: 10px; overflow: hidden; } /* 检查结果表也套一层轻边框。 */
+.imports-history-card { margin-top: 24px; } /* 历史区与上传面板保持分离。 */
+.imports-history-head { align-items: center; } /* 标题与刷新按钮垂直居中。 */
+.imports-history-head .imports-step { margin: 0 0 2px; } /* 步骤号贴近标题。 */
+.imports-history-head h2 { margin: 0; } /* 复用 workspace-card-head 标题规格。 */
+.imports-history-msg { margin: 0; padding: 0 22px 14px; } /* 历史区消息跟卡片内边距对齐。 */
+.imports-history-table-wrap { margin-top: 0; border: 0; border-top: 1px solid #E8EFEA; border-radius: 0; overflow-x: auto; } /* 与工作台表格顶部分隔一致。 */
+.imports-page .workspace-table { width: 100%; border-collapse: collapse; font-size: 13px; } /* 导入页表格复用工作台字号。 */
+.imports-page .workspace-table thead th { padding: 12px 14px; border-bottom: 1px solid #E8EFEA; border-left: 0; background: #F8FAF9; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; line-height: 1.4; } /* 表头浅底与工作台一致。 */
+.imports-page .workspace-table tbody th, .imports-page .workspace-table tbody td { padding: 16px 14px; border-bottom: 1px solid #EDF3EF; vertical-align: middle; line-height: 1.4; white-space: nowrap; } /* 行高与工作台明细表对齐。 */
+.imports-page .workspace-table tbody tr:last-child th, .imports-page .workspace-table tbody tr:last-child td { border-bottom: 0; }
+.imports-page .workspace-table tbody tr:hover { background: #F7FBF9; }
+.imports-page .workspace-table .sku-col-item { padding-left: 22px; text-align: left; white-space: normal; }
+.imports-page .workspace-table .sku-col-center { text-align: center; }
+.imports-page .workspace-table .sku-col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.imports-page .workspace-table .sku-col-action { padding-right: 22px; text-align: right; }
+.imports-page .sku-detail-link, .imports-switch-link { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--brand-700); font-size: 13px; font-weight: 650; text-decoration: none; cursor: pointer; } /* 切换操作做成工作台「查看详情」式链接。 */
+.imports-page .sku-detail-link:hover, .imports-switch-link:hover { color: var(--brand-800); text-decoration: underline; }
+.imports-switch-link:disabled { color: #9BB0A5; cursor: not-allowed; text-decoration: none; }
+.imports-current-label { color: #7C9286; font-size: 13px; font-weight: 550; } /* 当前批次无操作时的弱文案。 */
+.imports-history-pager { margin: 0; } /* 摘要分页条贴齐卡片底部。 */
+.imports-files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 12px; } /* 五份文件按可用宽度排列。 */
+.imports-file { min-width: 0; display: grid; gap: 7px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; } /* 历史组件如需文件说明仍沿用共享轮廓。 */
+.imports-file label { font-weight: 700; } /* 文件名即服务端字段名。 */
+.imports-file input, .imports-file code { max-width: 100%; overflow-wrap: anywhere; } /* 长文件名和表头不造成页面横向溢出。 */
+.imports-file code { padding: 8px; border-radius: 5px; background: var(--surface-muted); white-space: normal; } /* 可选中复制的模板表头。 */
+.imports-page table, .workspace-panel table, .workspace-home table { width: 100%; border-collapse: collapse; } /* 各批次表格使用共享基础边框。 */
+.imports-page th, .imports-page td, .workspace-panel th, .workspace-panel td, .workspace-home th, .workspace-home td { padding: 4px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; line-height: 1.3; } /* 表格行收窄，列内容仍在内部滚动容器中可读。 */
+.table-wrap table { font-size: 13px; } /* table-wrap 内的表头和单元格统一 13 像素。 */
+.imports-page th, .workspace-panel th, .workspace-home th { font-weight: 650; } /* 表头和行名保留层级。 */
+.workspace-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; } /* 其他列表的翻页保持原有间距。 */
+.workspace-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; } /* 顶部标题与右侧操作按钮分列。 */
+.workspace-head-copy { min-width: 0; }
+.workspace-head-copy h1 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 1.85rem); line-height: 1.25; }
+.workspace-head-copy p { margin: 6px 0 0; font-size: 13px; }
+.workspace-head-actions { display: flex; align-items: center; gap: 10px; }
+.workspace-home a.workspace-primary-action, .workspace-panel a.workspace-primary-action { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 16px; border-radius: 10px; background: var(--brand-700); color: #fff; font-size: 14px; font-weight: 650; text-decoration: none; box-shadow: 0 4px 12px rgb(2 128 74 / 22%); } /* 主操作入口使用高对比度深绿与白字。 */
+.workspace-home a.workspace-primary-action:hover, .workspace-panel a.workspace-primary-action:hover { background: var(--brand-800); color: #fff; }
+.batch-card { margin-bottom: 18px; border: 1px solid #E2ECE6; border-radius: 14px; background: var(--surface); box-shadow: 0 2px 10px rgb(24 43 35 / 4%); overflow: hidden; } /* 合并批次切换与当前批次概览为同一卡片。 */
+.batch-card-switch { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 12px 18px; border-bottom: 1px solid #E8EFEA; background: #F7FAF8; } /* 批次切换放在卡片最上方，先选快照再看下文数据。 */
+.workspace-switch-copy { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--brand-700); } /* 切换图标与标题对齐。 */
+.workspace-switch-copy div { min-width: 0; } /* 说明文字可以收缩换行。 */
+.batch-card-switch label { color: var(--text-primary); font-weight: 700; } /* 操作名称保持可访问标签。 */
+.batch-card-switch p { margin: 2px 0 0; color: var(--text-secondary); font-size: 12px; font-weight: 400; } /* 说明切换会影响列表和详情。 */
+.batch-switch-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-left: auto; } /* 选择框、历史数量与管理入口同行排布。 */
+.batch-switch-controls select { width: 352px; max-width: 100%; min-width: 220px; min-height: 38px; padding: 6px 36px 6px 12px; border: 1px solid #D5E2DA; border-radius: 10px; color: var(--text-primary); background-color: var(--surface); font-size: 13px; }
+.batch-switch-count { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.workspace-home a.batch-manage-link, .workspace-panel a.batch-manage-link { display: inline-flex; align-items: center; gap: 4px; color: var(--brand-700); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.workspace-home a.batch-manage-link:hover, .workspace-panel a.batch-manage-link:hover { color: var(--brand-800); text-decoration: underline; }
+.batch-switching { color: var(--brand-700); font-size: 12px; }
+.batch-card-body { display: grid; grid-template-columns: minmax(280px, 1.35fr) minmax(0, 1.9fr); align-items: stretch; } /* 左侧当前批次身份，右侧三列事实以细竖线分隔。 */
+.batch-identity { padding: 18px 22px; border-left: 4px solid var(--brand-600); background: linear-gradient(115deg, #F1FBF6 0%, #FFFFFF 68%); display: flex; flex-direction: column; justify-content: center; } /* 左侧品牌绿竖条和淡绿过渡呼应当前生效状态。 */
+.batch-hero-kicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--brand-700); font-size: 13px; font-weight: 650; } /* 当前批次与编号同一行，便于扫视。 */
+.batch-hero-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-600); box-shadow: 0 0 0 3px #D2F4E3; } /* 圆点标出正在生效的快照。 */
+.batch-hero-code { color: var(--text-secondary); font-weight: 600; } /* 编号弱于“当前生效批次”。 */
+.batch-hero-title { margin: 10px 0 0; color: var(--text-primary); font-size: 1.35rem; font-weight: 750; line-height: 1.35; } /* 批次名称是快照区的主标题。 */
+.batch-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; } /* 快照性质用短标签说明，不写成一长句。 */
+.batch-hero-tags li { padding: 3px 9px; border: 1px solid #DCE7E1; border-radius: 6px; background: var(--surface); color: var(--text-secondary); font-size: 12px; } /* 标签保持浅底，避免抢标题。 */
+.batch-hero-tags .batch-tag--verified { border-color: #BCEAD1; background: #E9FAF1; color: var(--brand-700); font-weight: 600; } /* 校验通过标签使用浅绿底色。 */
+.batch-hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; } /* 基准日、导入时间和规则并排。 */
+.batch-hero-facts div { min-width: 0; padding: 18px 20px; border-left: 1px solid #EAF0EC; background: var(--surface); display: flex; flex-direction: column; justify-content: center; } /* 每项事实以细竖线分隔，对齐参考图结构。 */
+.batch-fact-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 10px; border: 1px solid #E2EDE7; border-radius: 8px; background: #F5FBF8; color: var(--brand-700); } /* 顶部小图标块区分三类元数据。 */
+.batch-hero-facts dt { color: var(--text-secondary); font-size: 12px; font-weight: 500; }
+.batch-hero-facts dd { margin: 4px 0 0; color: var(--text-primary); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } /* 日期和窗口是主要数字。 */
+.batch-hero-facts small { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 12px; font-weight: 400; } /* 补充口径另起一行。 */
+.workspace-filters { display: grid; gap: 14px; margin: 16px 0; padding: 0; background: transparent; } /* 搜索单独成行，选择器另起一行。 */
+.workspace-filters label { display: grid; gap: 6px; min-width: 0; font-weight: 600; } /* 标签在控件上方。 */
+.workspace-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; } /* 关键词输入占满一行，按钮跟在右侧。 */
+.workspace-search label { grid-column: 1 / -1; } /* 搜索标题独占上一行。 */
+.workspace-filter-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 12px; } /* 四个选择器均分一行。 */
+.workspace-filters input, .workspace-filters select { width: 100%; max-width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); background-color: var(--surface); } /* 输入和选择器共用同一高度。 */
+.workspace-filters select { padding-right: 36px; } /* 为自定义下拉箭头预留右侧空间，避免文字重叠。 */
+.workspace-clear { justify-self: start; } /* 清除条件跟在选择器后面，不撑满一列。 */
+.table-wrap thead th + th { border-left: 1px solid #E6EEE9; } /* 相邻表头用浅色左边框分开。 */
+.workspace-pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 14px 0; color: var(--text-secondary); font-size: 13px; } /* 范围、页码和每页条数分居三列。 */
+.workspace-pager-nav { display: flex; align-items: center; justify-content: center; gap: 8px; } /* 翻页按钮夹住当前页。 */
+.workspace-pager-current { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 8px; background: var(--brand-700); color: #fff; font-weight: 700; } /* 当前页用深绿底保证白字可读。 */
+.workspace-pager > span:last-child { justify-self: end; } /* 每页条数靠右。 */
+.table-wrap thead th { background: #F7FAF8; } /* 所有表格表头使用同一浅底。 */
+.workspace-home button, .workspace-panel button { min-height: 36px; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--text-primary); background: var(--surface); cursor: pointer; } /* 工作台动作使用可见边框和文字。 */
+.workspace-home button:disabled, .workspace-panel button:disabled { color: var(--text-disabled); background: var(--disabled-bg); cursor: not-allowed; } /* 翻页边界明确不可点击。 */
+.workspace-home a, .workspace-panel a { color: var(--brand-700); } /* 链接使用满足对比度的深绿。 */
+.workspace-home td a, .workspace-panel td a { display: block; margin: 1px 0; } /* 详情及风险入口在同一列仍可辨认，且不把行撑高。 */
+.workspace-home .workspace-help-button, .workspace-panel .workspace-help-button { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; min-height: 0; margin-left: 2px; padding: 2px; vertical-align: middle; border: 0; border-radius: 50%; color: var(--brand-700); background: transparent; line-height: 0; cursor: pointer; } /* 覆盖工作台按钮的默认尺寸，帮助图标四周只留约 2 像素。 */
+.workspace-help-button:hover, .workspace-help-button[aria-expanded='true'] { color: var(--brand-800); background: var(--brand-50); } /* 帮助按钮高亮不改变风险状态。 */
+.workspace-help-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } /* 键盘聚焦清晰可见。 */
+.workspace-help-popover.el-popper { --el-popover-bg-color: var(--surface); --el-bg-color-overlay: var(--surface); background-color: var(--surface); color: var(--text-primary); border: 2px solid var(--border-strong); border-radius: 8px; box-shadow: 0 12px 32px rgb(24 43 35 / 14%); } /* Teleport 弹层使用不透明白底和可见边框。 */
+.workspace-help-popover.el-popper .el-popper__arrow::before { background-color: var(--surface); border-color: var(--border-strong); } /* 箭头保持同一颜色及边框。 */
+.workspace-help-content { white-space: normal; overflow-wrap: anywhere; font-weight: 400; line-height: 1.6; } /* 长解释不会继承表头的紧凑行高。 */
+.workspace-help-content strong { font-weight: 700; } /* 弹层标题与正文区分。 */
+.workspace-help-content p { margin: 8px 0 0; } /* 解释按段阅读。 */
+.workspace-badge, .workspace-review { display: inline-block; padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: 6px; white-space: nowrap; } /* 状态同时依赖文字和轮廓，垂直内边距收紧以免撑高表格行。 */
+.table-wrap .el-button { height: 26px; min-height: 0; padding: 2px 10px; } /* 表格内操作按钮跟随更窄的行高。 */
+.workspace-badge--risk { color: var(--risk-text); border-color: var(--risk-border); background: var(--risk-bg); } /* 存在断货风险使用风险语义色。 */
+.workspace-badge--warning { color: var(--warning-text); border-color: var(--warning-border); background: var(--warning-bg); } /* 库存偏紧与需要补货使用警示语义色。 */
+.workspace-badge--error { color: var(--error-text); border-color: var(--error-border); background: var(--error-bg); } /* 人工核查独立于库存风险。 */
+.workspace-badge--success { color: var(--success-text); border-color: var(--success-border); background: var(--success-bg); } /* 普通状态仍以文字决定含义。 */
+.workspace-badge--observe { color: #355447; border-color: #CBDCD5; background: #EDF5F2; } /* 均值参考性弱与充足及警示区分。 */
+/* 补货工作台：筛选与 SKU 风险明细整合卡片，沿用 batch-card 视觉语言。 */
+.workspace-card { border: 1px solid #E2ECE6; border-radius: 14px; background: linear-gradient(112deg, #F4FDF8 0%, #FFFFFF 82%); box-shadow: 0 2px 10px rgb(24 43 35 / 4%); overflow: hidden; }
+.workspace-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 18px 22px 14px; }
+.workspace-card-head h2 { margin: 0; color: var(--text-primary); font-size: 16px; font-weight: 700; line-height: 1.35; }
+.workspace-card-meta { margin: 4px 0 0; color: #6B8075; font-size: 12.5px; line-height: 1.4; }
+.workspace-card-filters { display: grid; gap: 14px; padding: 0 22px 18px; }
+.workspace-search-bar { display: flex; align-items: stretch; gap: 10px; }
+.workspace-search-box { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 14px; border: 1px solid #D5E2DA; border-radius: 10px; background: var(--surface); transition: border-color .16s ease, box-shadow .16s ease; }
+.workspace-search-box:hover { border-color: #9FB9AA; }
+.workspace-search-box:focus-within { border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.workspace-search-icon { flex: none; color: #7C9286; }
+.workspace-search-box input { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: var(--text-primary); font-size: 14px; outline: none; }
+.workspace-search-box input::placeholder { color: #8A9F93; }
+.workspace-search-box input:focus-visible { outline: none; }
+.workspace-search-kbd { flex: none; padding: 3px 8px; border: 1px solid #DCE7E1; border-radius: 6px; background: #F7FAF8; color: #7C9286; font-family: inherit; font-size: 11px; font-weight: 500; line-height: 1.2; }
+.workspace-home .workspace-search-submit { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 22px; border: 1px solid var(--brand-700); border-radius: 10px; background: var(--brand-700); color: #fff; font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: 0 3px 10px rgb(2 128 74 / 18%); transition: background .16s ease, border-color .16s ease; }
+.workspace-home .workspace-search-submit:hover { border-color: var(--brand-800); background: var(--brand-800); color: #fff; }
+.workspace-card-filters .workspace-filter-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.workspace-card-filters .workspace-filter-row--active { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+.workspace-filter-field { display: grid; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.workspace-filter-field input, .workspace-filter-field select { width: 100%; max-width: 100%; min-height: 38px; padding: 6px 11px; border: 1px solid #D5E2DA; border-radius: 9px; background-color: var(--surface); color: var(--text-primary); font-size: 13px; font-weight: 400; transition: border-color .16s ease, box-shadow .16s ease; }
+.workspace-filter-field select { padding-right: 36px; } /* 为自定义下拉箭头预留右侧空间，避免文字重叠。 */
+.workspace-filter-field input:hover, .workspace-filter-field select:hover { border-color: #9FB9AA; }
+.workspace-filter-field input:focus-visible, .workspace-filter-field select:focus-visible { outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.workspace-home .workspace-clear-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 0 14px; border: 1px solid #D5E2DA; border-radius: 9px; background: #F7FAF8; color: var(--text-secondary); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.workspace-home .workspace-clear-btn:hover { border-color: var(--brand-700); background: #EDF8F2; color: var(--brand-800); }
+.workspace-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 44px 22px; border-top: 1px solid #E8EFEA; text-align: center; }
+.workspace-empty-state p { margin: 0; font-size: 14px; }
+.workspace-home .workspace-table-wrap { margin-top: 0; border: 0; border-top: 1px solid #E8EFEA; border-radius: 0; overflow-x: auto; }
+.workspace-home .workspace-table { --sku-reference-width: 116px; --sku-review-width: 110px; --sku-action-width: 112px; width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.workspace-home .workspace-table thead th { padding: 12px 10px; border-bottom: 1px solid #E8EFEA; border-left: 0; background: #F8FAF9; color: var(--text-secondary); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.workspace-home .workspace-table thead th + th { border-left: 0; }
+.workspace-home .workspace-table tbody th, .workspace-home .workspace-table tbody td { padding: 10px 10px; border-bottom: 1px solid #EDF3EF; vertical-align: middle; line-height: 1.4; }
+.workspace-home .workspace-table tbody tr:last-child th, .workspace-home .workspace-table tbody tr:last-child td { border-bottom: 0; }
+.workspace-home .workspace-table tbody tr:hover { background: #F7FBF9; }
+.workspace-home .workspace-table :is(th, td).sku-col-reference,
+.workspace-home .workspace-table :is(th, td).sku-col-review,
+.workspace-home .workspace-table :is(th, td).sku-col-action { position: sticky; z-index: 1; background: var(--surface); }
+.workspace-home .workspace-table :is(th, td).sku-col-reference { right: calc(var(--sku-review-width) + var(--sku-action-width)); width: var(--sku-reference-width); min-width: var(--sku-reference-width); max-width: var(--sku-reference-width); border-bottom: 0; background: #CFFEEA; box-shadow: -1px 0 #E8EFEA; }
+.workspace-home .workspace-table :is(th, td).sku-col-review { right: var(--sku-action-width); width: var(--sku-review-width); min-width: var(--sku-review-width); max-width: var(--sku-review-width); }
+.workspace-home .workspace-table :is(th, td).sku-col-action { right: 0; width: var(--sku-action-width); min-width: var(--sku-action-width); max-width: var(--sku-action-width); }
+.workspace-home .workspace-table thead :is(th.sku-col-reference, th.sku-col-review, th.sku-col-action) { z-index: 2; }
+.workspace-home .workspace-table tbody tr:hover :is(td.sku-col-review, td.sku-col-action) { background: #F7FBF9; }
+@media (max-width: 600px) { .workspace-home .workspace-table { --sku-reference-width: 112px; --sku-review-width: 88px; --sku-action-width: 100px; } .workspace-home .workspace-table :is(th, td).sku-col-reference, .workspace-home .workspace-table :is(th, td).sku-col-review, .workspace-home .workspace-table :is(th, td).sku-col-action { padding-right: 8px; padding-left: 8px; overflow-wrap: anywhere; } .workspace-home .workspace-table td a.sku-detail-link { white-space: normal; } }
+.workspace-home .workspace-table .sku-col-item { padding-left: 22px; text-align: left; }
+.workspace-home .workspace-table .sku-col-risk { width: 116px; min-width: 116px; white-space: nowrap; }
+.workspace-home .workspace-table .sku-col-center { text-align: center; }
+.workspace-home .workspace-table .sku-col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.workspace-home .workspace-table .sku-col-review { text-align: left; }
+.workspace-home .workspace-table .sku-col-action { padding-right: 22px; text-align: right; }
+.workspace-home .workspace-table :is(.sku-name, .sku-num, .sku-empty, .sku-coverage, .sku-review-status, a.sku-detail-link) { font-size: 12px; }
+.workspace-home .workspace-help-button { color: #83998E; }
+.workspace-home .workspace-help-button:hover, .workspace-home .workspace-help-button[aria-expanded='true'] { color: var(--brand-700); background: #E9FAF1; }
+.sku-name { color: var(--text-primary); font-size: 13.5px; font-weight: 650; line-height: 1.35; }
+.sku-meta { margin-top: 3px; color: #6F857A; font-size: 12px; font-weight: 400; line-height: 1.3; }
+.sku-size-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 26px; padding: 0 7px; border: 1px solid #DCE7E1; border-radius: 6px; background: #F4F7F5; color: var(--text-primary); font-size: 12px; font-weight: 700; }
+.sku-num { color: var(--text-primary); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sku-unit { color: #7C9286; font-size: 12px; font-weight: 400; }
+.workspace-home .workspace-table .sku-sales { min-width: 148px; }
+.sku-sales-total, .sku-sales .sku-rate { display: block; white-space: nowrap; }
+.sku-sales-total { color: #7C9286; font-size: 12px; font-weight: 400; }
+.sku-empty { color: #8A9F93; font-size: 13px; }
+.sku-coverage { position: relative; display: inline-block; min-width: 56px; padding-bottom: 10px; color: var(--text-primary); font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.sku-coverage::before, .sku-coverage::after { content: ''; position: absolute; left: calc(50% - 26px); bottom: 0; height: 4px; border-radius: 999px; }
+.sku-coverage::before { width: 52px; background: #EAF0EC; }
+.sku-coverage--risk::after { width: 15px; background: #C94A38; }
+.sku-coverage--warning::after { width: 28px; background: #D68F22; }
+.sku-coverage--error::after { width: 19px; background: #8743AC; }
+.sku-coverage--observe::after { width: 35px; background: #4D8F73; }
+.sku-coverage--success::after { width: 46px; background: var(--brand-600); }
+.workspace-home .workspace-table .sku-coverage-cell { min-width: 156px; max-width: 240px; white-space: normal; }
+.sku-coverage-reasons { display: block; color: var(--error-text); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.sku-coverage-reasons span { display: block; }
+.sku-coverage-reasons span + span { margin-top: 4px; }
+.sku-rec--positive { color: var(--brand-700); font-weight: 750; }
+.sku-rec--zero { color: #7C9286; font-weight: 600; }
+.sku-risk-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 650; line-height: 1.25; }
+.sku-risk-badge.workspace-badge--risk { border-color: #F3C7C2; background: #FCECEB; color: #A62B20; }
+.sku-risk-badge.workspace-badge--warning { border-color: #F2D8A0; background: #FFF5DF; color: #8A5A10; }
+.sku-risk-badge.workspace-badge--error { border-color: #D8BBE8; background: #F4EBFA; color: #69318A; }
+.sku-risk-badge.workspace-badge--observe { border-color: #CBDCD5; background: #EDF5F2; color: #355447; }
+.sku-risk-badge.workspace-badge--success { border-color: #BEE6D1; background: #E9F8F0; color: #166B47; }
+.sku-review-status { display: inline-flex; align-items: center; gap: 7px; color: var(--text-secondary); font-size: 13px; font-weight: 500; }
+.sku-review-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.sku-review-dot--pending { background: #E3A018; }
+.sku-review-dot--confirmed { background: var(--brand-600); }
+.sku-review-dot--adjusted { background: #14826B; }
+.sku-review-dot--needs-data { background: #8743AC; }
+.workspace-home td a.sku-detail-link { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 0; color: var(--brand-700); font-size: 13px; font-weight: 650; text-decoration: none; }
+.workspace-home td a.sku-detail-link:hover { color: var(--brand-800); text-decoration: underline; }
+.workspace-home td a.sku-warning-link { display: block; margin-top: 5px; color: var(--risk-text); font-size: 12px; font-weight: 650; text-decoration: none; }
+.workspace-home td a.sku-warning-link:hover { text-decoration: underline; }
+.workspace-card-pager { margin: 0; padding: 14px 22px; border-top: 1px solid #E8EFEA; background: #FAFDFB; color: #6B8075; font-size: 12.5px; }
+.workspace-home .workspace-card-pager button { min-height: 32px; padding: 4px 12px; border: 1px solid #DCE7E1; border-radius: 8px; background: var(--surface); color: var(--text-primary); font-size: 12.5px; font-weight: 500; }
+.workspace-home .workspace-card-pager button:hover:not(:disabled) { border-color: var(--brand-600); color: var(--brand-700); background: #F1FBF6; }
+.workspace-home .workspace-card-pager button:disabled { border-color: #E6EEE9; background: #F5F8F6; color: #9BB0A5; }
+.workspace-pager-size { padding: 4px 10px; border: 1px solid #E2ECE6; border-radius: 8px; background: var(--surface); color: var(--text-secondary); font-size: 12.5px; }
+.workspace-warning { font-weight: 700; } /* 到货前缺货提示入口比普通链接更醒目。 */
+.workspace-warnings { margin-top: 24px; padding: 16px; border: 1px solid var(--warning-border); border-radius: 8px; background: var(--warning-bg); } /* 真实服务端警告有单独的阅读区域。 */
+.workspace-warnings:target { outline: 3px solid var(--focus); outline-offset: 3px; } /* 锚点跳转后清楚定位提示。 */
+.decision-page { overflow-wrap: anywhere; } /* 长款号及错误文字都不撑宽页面。 */
+.decision-heading { margin: 16px 0 28px; } /* 头部改为批次卡片式身份区，不再与风险徽章左右分列。 */
+.decision-heading .decision-sku-card { margin-bottom: 0; } /* 详情页头部卡片不额外拉开下方证据区。 */
+.decision-sku-title { margin: 8px 0 0; color: var(--text-primary); font-size: 14px; font-weight: 650; line-height: 1.4; } /* SKU 款色码紧随批次名称。 */
+.decision-sku-meta { margin: 10px 0 0; color: #6B8075; font-size: 12.5px; line-height: 1.4; } /* SKU 编号与供应商作次级说明。 */
+.decision-heading .batch-hero-tags .sku-risk-badge { border: 1px solid transparent; } /* 风险标签沿用列表色阶，落在批次标签行内。 */
+.decision-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); align-items: start; gap: 28px; } /* 决策为主，助手为次。 */
+.decision-evidence, .decision-ai { min-width: 0; } /* 子项允许收缩，避免整页横向滚动。 */
+.decision-evidence { margin-left: 0; } /* 卡片自带内边距，不再额外外推。 */
+.decision-section { position: relative; margin: 0 0 28px; padding: 0 0 0 28px; } /* 留白与节点替代封闭卡片边框。 */
+.decision-section:last-child { margin-bottom: 0; }
+.decision-section-head { display: flex; align-items: center; min-height: 30px; } /* 模块标题对齐节点。 */
+.decision-node { position: absolute; left: -6px; top: 8px; width: 11px; height: 11px; border: 2px solid var(--brand-600); border-radius: 50%; background: var(--surface); } /* 独立圆点仅标记模块，无时间含义。 */
+.decision-section h2 { margin: 0; font-size: 1.13rem; } /* 标题不挤占决策主数字。 */
+.decision-section-body { padding: 8px 0 0; } /* 信息依阅读顺序流动，不用盒子包裹。 */
+.decision-primary .decision-section-body { padding-top: 12px; }
+.decision-kicker { margin: 0; color: var(--text-secondary); font-weight: 600; } /* 数量含义始终可见。 */
+.decision-hero { margin: 2px 0 4px; color: var(--text-primary); font-size: clamp(3rem, 5vw, 4rem); font-weight: 750; line-height: 1.15; } /* 唯一主数字从服务端建议取得。 */
+.decision-hero span { font-size: 1.2rem; font-weight: 600; }
+.decision-hero .decision-hero-empty { font-size: clamp(1.45rem, 3vw, 2rem); } /* 无建议不是零件。 */
+.decision-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--surface-muted); } /* 三个支撑数字独立于英雄建议量。 */
+.decision-highlights div, .decision-facts div { min-width: 0; }
+.decision-highlights dt, .decision-facts dt { color: var(--text-secondary); font-size: .88rem; }
+.decision-highlights dd { margin: 5px 0 0; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; }
+.decision-footnote { margin-top: 12px; color: var(--text-secondary); font-size: .82rem; }
+.decision-alerts .decision-section-body { padding-left: 12px; border-left: 3px solid var(--warning-border); } /* 提醒沿用警示色，仍以原文说明具体风险。 */
+.decision-alerts ul { margin: 8px 0; padding-left: 20px; }
+.decision-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px 18px; margin: 8px 0; } /* 细项做紧凑数字摘要。 */
+.decision-facts dd { margin: 4px 0 0; font-weight: 650; }
+.decision-disclosure { margin: 16px 0 0; } /* 明细不占据初始决策视野。 */
+.decision-disclosure summary { width: fit-content; padding: 4px 0; color: var(--brand-700); font-weight: 600; cursor: pointer; } /* 键盘可访问的原生展开控件。 */
+.decision-disclosure[open] { padding-bottom: 8px; }
+.decision-formula { padding: 12px; border-radius: 6px; background: var(--surface-muted); } /* 精确式仅在展开后可见。 */
+.decision-ai { position: sticky; top: 12px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0; max-height: calc(100vh - 24px); padding: 0; border: 1px solid #E2ECE6; border-radius: 14px; background: var(--surface); box-shadow: 0 2px 10px rgb(24 43 35 / 4%); overflow: hidden; } /* 侧栏贴视口，高度封顶，内部自己滚动。 */
+.decision-ai .ai-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #E8EFEA; }
+.decision-ai .ai-head-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(145deg, var(--brand-600) 0%, var(--brand-700) 100%); color: #fff; box-shadow: 0 3px 8px rgb(2 128 74 / 16%); }
+.decision-ai .ai-head-copy { min-width: 0; }
+.decision-ai .ai-head-copy h2 { margin: 0; color: var(--text-primary); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.decision-ai .ai-head-copy p { margin: 2px 0 0; color: #6B8075; font-size: 11px; line-height: 1.35; }
+.decision-ai .ai-body { min-height: 0; height: 100%; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
+.decision-ai .ai-recommend { margin: 0; padding: 10px 14px 8px; border-bottom: 1px solid #E8EFEA; }
+.decision-ai .ai-recommend-title { margin: 0; color: #8A9F93; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; cursor: pointer; list-style: none; }
+.decision-ai .ai-recommend-title::-webkit-details-marker { display: none; }
+.decision-ai .ai-recommend-title::after { content: '▾'; margin-left: 6px; color: #B0C0B7; font-size: 10px; }
+.decision-ai .ai-recommend:not([open]) .ai-recommend-title::after { content: '▸'; }
+.decision-ai .ai-recommend-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 148px; overflow: auto; }
+.decision-ai .ai-scroll { min-height: 0; overflow: auto; display: grid; align-content: start; gap: 10px; padding: 12px 14px; }
+.decision-ai .ai-composer { padding: 10px 14px 12px; border-top: 1px solid #E8EFEA; background: #FBFDFA; }
+.decision-ai .ai-recommend-item { box-sizing: border-box; width: 100%; margin: 0; padding: 8px 10px; border: 1px solid #E2ECE6; border-radius: 10px; background: var(--surface); color: var(--text-primary); font-size: 11px; font-weight: 500; line-height: 1.45; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.decision-ai .ai-recommend-item:hover:not(:disabled) { border-color: #B7DFC8; background: linear-gradient(180deg, #F3FBF7 0%, #FFFFFF 100%); color: var(--brand-800); }
+.decision-ai .ai-recommend-item:focus-visible { outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.decision-ai .ai-recommend-item:disabled { opacity: .55; cursor: not-allowed; }
+.decision-ai .ai-history-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; padding: 0; border: 0; }
+.decision-ai .ai-history-head h3 { margin: 0; color: var(--text-primary); font-size: 11px; font-weight: 700; }
+.decision-ai .ai-history-head span { color: #8A9F93; font-size: 11px; }
+.decision-ai .ai-status { margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.45; }
+.decision-ai .ai-status--error { color: var(--risk-text); }
+.decision-ai .ai-messages, .decision-ai .ai-citations { list-style: none; padding: 0; margin: 0; }
+.decision-ai .ai-messages { display: grid; gap: 8px; }
+.decision-ai .ai-message { padding: 10px; border: 1px solid #E2ECE6; border-radius: 10px; background: #F8FBFA; }
+.decision-ai .ai-message--failed, .decision-ai .ai-message--interrupted { border-color: #F0D7A8; background: #FFF8EC; }
+.decision-ai .ai-question { display: flex; align-items: flex-start; gap: 6px; color: var(--text-primary); }
+.decision-ai .ai-question svg { flex: none; margin-top: 1px; color: #7C9286; }
+.decision-ai .ai-question strong { min-width: 0; font-size: 11px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.decision-ai .ai-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; color: #6B8075; font-size: 11px; }
+.decision-ai .ai-meta-time { display: inline-flex; align-items: center; gap: 4px; }
+.decision-ai .ai-status-tag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; background: #EDF3EF; color: #5B7166; font-size: 10px; font-weight: 650; line-height: 1.3; }
+.decision-ai .ai-status-tag--failed, .decision-ai .ai-status-tag--interrupted { background: #FCE8D5; color: #A85B12; }
+.decision-ai .ai-status-tag--completed { background: #E9F8F0; color: #166B47; }
+.decision-ai .ai-status-tag--generating { background: #EAF3FF; color: #2F5F9E; }
+.decision-ai .ai-message-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E0E8E3; }
+.decision-ai .ai-message--failed .ai-message-body, .decision-ai .ai-message--interrupted .ai-message-body { border-top-color: #EBD3A4; }
+.decision-ai .ai-message-body > p { margin: 0; color: var(--text-primary); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.decision-ai .ai-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.decision-ai .ai-answer-list { margin: 0; padding: 0 0 0 16px; display: grid; gap: 6px; color: var(--text-primary); font-size: 11px; line-height: 1.5; }
+.decision-ai .ai-answer-list li { overflow-wrap: anywhere; }
+.decision-ai .ai-live-draft { display: grid; gap: 4px; }
+.decision-ai .ai-citations-block { margin-top: 8px; }
+.decision-ai .ai-citations-block h4 { margin: 0 0 5px; color: var(--text-secondary); font-size: 11px; font-weight: 700; }
+.decision-ai .ai-citations li, .decision-ai .ai-live { margin: 0; padding: 8px; border: 1px solid #E2ECE6; border-radius: 8px; background: var(--surface); }
+.decision-ai .ai-citations li + li { margin-top: 6px; }
+.decision-ai .ai-citations strong { display: block; margin-bottom: 3px; font-size: 11px; }
+.decision-ai .ai-citations p { margin: 0 0 3px; color: var(--text-primary); font-size: 11px; line-height: 1.45; }
+.decision-ai .ai-citations small, .decision-ai small { color: var(--text-secondary); font-size: 10px; }
+.decision-ai .ai-live { display: grid; gap: 6px; }
+.decision-ai .ai-progress { list-style: none; margin: 0; padding: 8px; display: grid; gap: 6px; border: 1px solid #E2ECE6; border-radius: 8px; background: #F7FBF8; }
+.decision-ai .ai-progress-step { display: flex; align-items: flex-start; gap: 6px; color: #8A9F93; font-size: 11px; line-height: 1.4; }
+.decision-ai .ai-progress-step--done { color: #166B47; }
+.decision-ai .ai-progress-step--active { color: var(--brand-800); font-weight: 650; }
+.decision-ai .ai-progress-mark { flex: none; display: grid; place-items: center; width: 14px; height: 14px; margin-top: 1px; }
+.decision-ai .ai-progress-dot { width: 6px; height: 6px; border-radius: 50%; background: #C7D6CD; }
+.decision-ai .ai-spin { animation: ai-spin 0.9s linear infinite; }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+.decision-ai .ai-retry { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; min-height: 28px; padding: 0 8px; border: 1px solid #D5E2DA; border-radius: 7px; background: var(--surface); color: var(--brand-700); font-size: 11px; font-weight: 650; }
+.decision-ai .ai-retry:hover:not(:disabled) { border-color: var(--brand-600); background: #F1FBF6; }
+.decision-ai .ai-form { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.decision-ai .ai-form label { color: #6B8075; font-size: 11px; font-weight: 650; }
+.decision-ai .ai-form textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 56px; padding: 8px 10px; border: 1px solid #D5E2DA; border-radius: 8px; color: var(--text-primary); background: var(--surface); font: inherit; font-size: 11px; line-height: 1.45; resize: vertical; }
+.decision-ai .ai-form textarea::placeholder { color: #8A9F93; }
+.decision-ai .ai-form textarea:focus-visible { outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.decision-ai .ai-submit { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 34px; border: 1px solid var(--brand-700); border-radius: 8px; background: var(--brand-700); color: #fff; font-size: 11px; font-weight: 700; box-shadow: 0 3px 8px rgb(2 128 74 / 16%); }
+.decision-ai .ai-submit:hover:not(:disabled) { border-color: var(--brand-800); background: var(--brand-800); color: #fff; }
+.decision-ai .ai-footnote { display: flex; align-items: flex-start; gap: 5px; margin: 0; color: #8A9F93; font-size: 10px; line-height: 1.45; }
+.decision-ai .ai-footnote svg { flex: none; margin-top: 1px; }
+.decision-ai .ai-pages { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; color: var(--text-secondary); font-size: 11px; }
+.decision-page .table-wrap { max-width: 100%; overflow-x: auto; } /* 逐日销售表仅在自身横向滚动。 */
+.decision-page caption { padding: 8px 0; text-align: left; color: var(--text-secondary); } /* 缺行口径随表格一同说明。 */
+.review-form { display: grid; justify-items: start; gap: 10px; margin: 16px 0; } /* 教学式区分选动作、填输入和提交三个步骤。 */
+.review-form label { font-weight: 600; } /* 输入字段均有可访问的文字标签。 */
+.review-form input[type='text'], .review-form textarea { box-sizing: border-box; width: min(100%, 440px); padding: 8px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--text-primary); background: var(--surface); font-size: 13px; } /* 理由与数量沿用主题颜色，不超出手机宽度。 */
+.review-form textarea { resize: vertical; } /* 长理由可自行扩展查看。 */
+/* 决策详情：左侧日期、贯穿节点线和右侧可核对的数字。 */
+.decision-identity, .decision-meta { color: var(--text-secondary); font-size: .88rem; }
+.decision-evidence { position: relative; margin-left: 0; padding: 22px 24px 24px 22px; border: 1px solid #E2ECE6; border-radius: 14px; background: linear-gradient(112deg, #F4FDF8 0%, #FFFFFF 82%); box-shadow: 0 2px 10px rgb(24 43 35 / 4%); overflow: hidden; } /* 与 workspace-card 同款边框、渐变与阴影，内边距留给时间轴。 */
+.decision-evidence::before { content: ''; position: absolute; top: 38px; bottom: 28px; left: 28px; width: 1px; background: repeating-linear-gradient(to bottom, var(--border-strong) 0 4px, transparent 4px 8px); }
+.decision-section { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 0 34px 32px; padding: 0; }
+.decision-time { padding: 0 0 0 12px; color: var(--text-secondary); font-size: .78rem; text-align: left; }
+.decision-time strong, .decision-time span { display: inline; }
+.decision-time span { margin-left: 10px; }
+.decision-time strong { color: var(--text-primary); font-size: .86rem; }
+.decision-section-head { min-height: 32px; margin: 0 0 3px; padding: 5px 12px; border-radius: 7px; background: var(--surface-selected); }
+.decision-node { left: -28px; top: 9px; width: 14px; height: 14px; border: 3px solid var(--surface); background: var(--border-strong); box-shadow: 0 0 0 1px var(--border-strong); }
+.decision-alerts .decision-node { background: var(--risk-border); box-shadow: 0 0 0 3px var(--risk-bg); }
+.decision-primary .decision-node { background: var(--brand-700); box-shadow: 0 0 0 3px var(--brand-100); }
+.decision-arrival .decision-node { background: var(--brand-700); }
+.decision-section h2 { font-size: .92rem; letter-spacing: .04em; }
+.decision-section-body { min-width: 0; padding: 7px 0 0 12px; }
+.decision-statement { margin: 2px 0; font-size: clamp(1.2rem, 2.6vw, 1.65rem); font-weight: 650; line-height: 1.4; }
+.decision-statement strong { color: var(--brand-700); font-size: 1.3em; font-variant-numeric: tabular-nums; }
+.decision-equals { padding: 0 .2em; color: var(--text-secondary); font-weight: 400; }
+.decision-alerts h2, .decision-risk-note, .decision-warning-list { color: var(--risk-text); }
+.decision-alerts .decision-section-body { padding-left: 12px; border-left: 0; }
+.decision-warning-list { margin: 6px 0; padding-left: 20px; font-size: .88rem; }
+.decision-action-card { margin-left: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.decision-recommendation { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--brand-100); }
+.decision-hero { color: var(--brand-800); font-size: clamp(2.7rem, 5vw, 3.7rem); font-variant-numeric: tabular-nums; }
+.decision-target { display: grid; gap: 2px; color: var(--text-secondary); font-size: .82rem; text-align: right; }
+.decision-target strong { color: var(--text-primary); font-size: 1.18rem; }
+.decision-arrival-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.decision-arrival-facts div { display: grid; gap: 4px; min-width: 0; padding: 10px; border: 1px solid var(--surface-muted); border-radius: 8px; }
+.decision-arrival-facts span { color: var(--text-secondary); font-size: .78rem; }
+.review-form { display: grid; justify-items: stretch; gap: 16px; margin: 18px 0 0; }
+.review-form .review-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+.review-choices label { display: flex; align-items: center; gap: 12px; min-height: 72px; min-width: 0; padding: 14px 16px; border: 1px solid #DCE7E1; border-radius: 10px; color: var(--text-primary); background: var(--surface); text-align: left; cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.review-choices label.is-selected { border-color: var(--brand-600); border-width: 2px; padding: 13px 15px; background: #F1FBF6; color: var(--brand-800); box-shadow: none; }
+.review-choices label:hover:not(.is-selected) { border-color: #9FB9AA; }
+.review-choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.review-choices label:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.review-choice-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--brand-600); color: #fff; font-size: 16px; font-weight: 700; line-height: 1; }
+.review-choice-icon--edit { border: 1px solid #D5E2DA; background: var(--surface); color: #7C9286; font-size: 15px; }
+.review-choices label.is-selected .review-choice-icon--edit { border-color: var(--brand-600); background: var(--brand-600); color: #fff; }
+.review-choices label:not(.is-selected) .review-choice-icon:not(.review-choice-icon--edit) { border: 1px solid #D5E2DA; background: var(--surface); color: #7C9286; }
+.review-choice-copy { display: grid; gap: 3px; min-width: 0; }
+.review-choice-copy strong { color: inherit; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.review-choice-copy small { color: #6B8075; font-size: 12px; font-weight: 400; line-height: 1.4; }
+.review-amounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.review-amounts--single { grid-template-columns: minmax(0, 1fr); }
+.decision-input-field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.decision-input-field label { color: var(--text-primary); font-size: 15px; font-weight: 700; }
+.review-form .decision-input-field input[type='text'] { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 48px; padding: 9px 12px; border: 1px solid #D5E2DA; border-radius: 9px; background-color: var(--surface); color: var(--text-primary); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; transition: border-color .16s ease, box-shadow .16s ease; }
+.review-form .decision-input-field input[type='text']:hover:not(:disabled) { border-color: #9FB9AA; }
+.review-form .decision-input-field input[type='text']:focus-visible { outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.decision-input-field small { color: var(--text-secondary); font-size: 12px; line-height: 1.4; }
+.review-caveat { margin: -8px 0 0; color: var(--text-secondary); font-size: .78rem; }
+.review-note { display: grid; gap: 8px; }
+.review-note-head { display: flex; align-items: center; gap: 8px; }
+.review-note-head label { margin: 0; color: var(--text-primary); font-size: 14px; font-weight: 700; }
+.review-note-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 7px; border: 1px solid #DCE7E1; border-radius: 4px; background: #F4F7F5; color: #6B8075; font-size: 12px; font-weight: 550; line-height: 1; }
+.review-note-templates { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision-page .review-note-templates button { min-height: 34px; padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--brand-700); font-size: 12px; font-weight: 600; cursor: pointer; }
+.decision-page .review-note-templates button:hover:not(:disabled) { border-color: var(--brand-700); background: var(--brand-50); }
+.decision-page .review-note-templates button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.decision-page .review-note-templates button:disabled { opacity: .55; cursor: not-allowed; }
+.review-form .review-note textarea { width: 100%; min-width: 0; min-height: 84px; padding: 12px 14px; border: 1px solid #D5E2DA; border-radius: 8px; background: var(--surface); color: var(--text-primary); font: inherit; font-size: 13px; line-height: 1.5; resize: vertical; }
+.review-form .review-note textarea::placeholder { color: #8A9F93; }
+.review-form .review-note textarea:focus-visible { outline: none; border-color: var(--brand-600); box-shadow: 0 0 0 3px rgb(3 178 103 / 14%); }
+.review-footer { display: grid; gap: 12px; padding-top: 4px; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.decision-page .review-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; min-height: 44px; padding: 0 18px; border: 1px solid var(--brand-700); border-radius: 10px; background: var(--brand-700); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgb(2 128 74 / 22%); }
+.decision-page .review-submit:hover:not(:disabled) { border-color: var(--brand-800); background: var(--brand-800); color: #fff; }
+.review-submit-icon { display: inline-grid; place-items: center; font-size: 14px; line-height: 1; }
+.decision-page .review-procure { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DCE7E1; border-radius: 10px; background: var(--surface); color: var(--text-primary); font-size: 13px; font-weight: 550; } /* 保留原按钮名称且点击不触发任何网络或反馈。 */
+.review-procure-sep { width: 1px; height: 16px; background: #DCE7E1; }
+.review-procure-status { color: #8A9F93; font-weight: 500; }
+.review-actions-hint { margin: 0; flex: 1 1 180px; color: #6B8075; font-size: 12.5px; line-height: 1.45; }
+.review-actions-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: #8A9F93; font-size: 12px; line-height: 1.5; }
+.review-actions-note span { flex: none; margin-top: 1px; }
+.decision-evidence::before { top: 38px; bottom: 28px; }
+.decision-section { grid-template-columns: minmax(0, 1fr); margin-left: 32px; padding-left: 0; }
+.decision-time { padding-left: 12px; text-align: left; }
+.decision-time strong, .decision-time span { display: inline; }
+.decision-time span { margin-left: 10px; }
+.decision-section-head { min-height: 32px; margin: 0 0 3px; padding: 5px 12px; border-radius: 7px; background: var(--surface-selected); }
+.decision-section-head h2 { letter-spacing: normal; }
+.decision-sales-chart { margin: 12px 0 4px; }
+.decision-sales-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sales-grid { stroke: var(--border); stroke-width: 1; opacity: .6; }
+.sales-line { fill: none; stroke: var(--brand-700); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sales-hit { fill: transparent; cursor: crosshair; }
+.sales-hit:focus-visible { fill: transparent; outline: none; } /* 聚焦由整高十字线标记，不重新显示圆点。 */
+.sales-crosshair { stroke: var(--border-strong); stroke-width: 1; }
+.sales-axis-label { fill: var(--text-secondary); font-size: 12px; }
+.decision-sales-chart figcaption { min-height: 21px; margin: 0; }
+.decision-reference { margin-top: 24px; margin-left: 32px; padding: 20px 0 0 12px; border-top: 1px solid var(--surface-muted); font-size: 13px; }
+.decision-reference > h2 { margin: 0 0 12px; color: var(--text-secondary); font-size: inherit; letter-spacing: .1em; }
+.decision-reference dl { margin: 0; }
+.decision-reference dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+.decision-reference dl > .decision-history { border-bottom: 0; }
+.decision-reference dt { color: var(--text-secondary); font-weight: 650; }
+.decision-reference dt h2 { margin: 0; font-size: inherit; }
+.decision-reference dd { min-width: 0; margin: 0; }
+.decision-reference dd p { margin: 0; line-height: 1.45; }
+.decision-reference dd p + p { margin-top: 4px; }
+.decision-reference .decision-disclosure { margin: 2px 0 0; }
+.decision-reference .decision-disclosure summary { font-size: inherit; }
+.reviews-page { overflow-wrap: anywhere; } /* 长 SKU 与服务端错误不能撑宽窄屏页面。 */
+.reviews-filters label { min-width: 0; } /* 日期、批次及结果控件可随空间换行。 */
+.reviews-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; } /* 导出入口与文件范围说明共置。 */
+.reviews-reason { max-width: 320px; white-space: normal !important; overflow-wrap: anywhere; } /* 多行核查备注在表格内可读。 */
+.reviews-page .table-wrap { max-width: 100%; overflow-x: auto; } /* 横向滚动只发生在表格内部。 */
+@media (max-width: 900px) { .batch-card-body { grid-template-columns: minmax(0, 1fr); } .batch-hero-facts { grid-template-columns: minmax(0, 1fr); border-top: 1px solid #EAF0EC; } .batch-hero-facts div { border-left: 0; } .batch-hero-facts div + div { border-top: 1px solid #EAF0EC; } .batch-switch-controls { width: 100%; margin-left: 0; } .batch-switch-controls select { width: 100%; min-width: 0; } .workspace-filter-row, .workspace-card-filters .workspace-filter-row, .workspace-card-filters .workspace-filter-row--active { grid-template-columns: repeat(2, minmax(0, 1fr)); } .workspace-card-filters .workspace-clear-btn { grid-column: 1 / -1; justify-self: start; } .workspace-pager { grid-template-columns: minmax(0, 1fr); justify-items: start; } .workspace-pager > span:last-child { justify-self: start; } .imports-fields { grid-template-columns: minmax(0, 1fr); } .login-banner { padding: 24px 20px 28px; gap: 16px; } .login-banner-img { width: min(100%, 360px); max-height: 62%; } .login-panel { padding: 24px 20px; } .decision-layout { grid-template-columns: minmax(0, 1fr); } .decision-ai { position: static; max-height: min(70vh, 640px); } .decision-arrival-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .review-form .review-choices { grid-template-columns: minmax(0, 1fr); } } /* 平板以下卡片居中且介绍仍在前；助手改为有限高度内部滚动。 */
+@media (max-width: 600px) { .decision-evidence { margin-left: 0; padding: 16px 14px 18px 14px; } .decision-evidence::before { left: 20px; } .decision-section { grid-template-columns: minmax(0, 1fr); margin-left: 24px; padding-left: 0; } .decision-time { text-align: left; } .decision-time strong, .decision-time span { display: inline; } .decision-time span { margin-left: 7px; } .decision-node { left: -22px; top: 9px; } .decision-section-head { margin-top: 0; } .decision-action-card { padding: 0; margin-left: 0; } .decision-reference dl > div { grid-template-columns: 1fr; gap: 4px; } .decision-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } .review-form .review-choices { gap: 10px; } .review-amounts { grid-template-columns: minmax(0, 1fr); } .review-amount--coverage { justify-content: flex-start; text-align: left; } .review-actions-hint { flex-basis: 100%; } .login-panel { padding: 24px 20px 28px; } .login-form { margin-top: 18px; } .app-header { padding: 16px; } .app-shell { grid-template-columns: minmax(0, 1fr); padding-left: 0; } .app-nav { position: static; height: auto; min-height: 0; flex-direction: row; gap: 4px; padding: 8px 16px; border-right: 0; border-bottom: 1px solid rgb(24 43 35 / 10%); overflow-x: auto; overflow-y: hidden; } .app-nav-link { flex: 1 0 72px; min-height: 56px; font-size: 10px; } .app-nav-logout { width: auto; margin-top: 0; margin-left: auto; font-size: 10px; } .app-content { padding: 8px 16px; } .workspace-panel { padding: 20px; } .workspace-home, .documents-page, .reviews-page { padding: 12px 0 24px; } .workspace-card-head { padding: 14px 16px 12px; } .workspace-card-filters { padding: 0 16px 14px; } .workspace-search-kbd { display: none; } .workspace-home .workspace-search-submit { padding: 0 14px; } .workspace-card-filters .workspace-filter-row, .workspace-card-filters .workspace-filter-row--active { grid-template-columns: minmax(0, 1fr); } .workspace-card-pager { padding: 12px 16px; } .imports-upload-card { padding: 16px; } .imports-fields { grid-template-columns: minmax(0, 1fr); } .imports-dropzone { min-height: 200px; padding: 28px 16px 22px; } .imports-flow { gap: 10px; } .imports-flow li { width: 100%; } .imports-flow-arrow { display: none; } .imports-actions-hint { width: 100%; } } /* 手机仍保留插画底色与 16 像素侧边距。 */
+@media (prefers-reduced-motion: reduce) { .imports-dropzone { transition: none; } } /* 用户要求减少动态效果时关闭状态动画。 */

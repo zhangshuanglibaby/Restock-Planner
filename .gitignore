@@ -1,0 +1,24 @@
+# 忽略本地敏感环境配置。
+.env
+# 忽略 Python 虚拟环境。
+server/.venv/
+# 忽略 Python 解释器缓存。
+__pycache__/
+# 忽略 pytest 临时结果。
+.pytest_cache/
+# 忽略 Python 包安装元数据。
+*.egg-info/
+# 忽略 macOS 目录元信息。
+.DS_Store
+# 业务资料原文在运行时创建，不将编辑后的本地正文纳入源码。
+server/knowledge/
+# 忽略本地问题草稿与数据库备份（含业务正文 SQL/dump）。
+.scratch/
+# 忽略本机/工具状态目录。
+.workbuddy/
+.claude/
+# 忽略前端依赖与构建输出，保留锁文件以便复现安装。
+node_modules/
+admin/dist/
+# 忽略仓库内任意位置的 docs 目录（含根目录 docs/）。
+docs/

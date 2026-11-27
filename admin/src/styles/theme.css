@@ -1,0 +1,119 @@
+/* 第一步：原样保存参考图的品牌色阶；600 用于主按钮时配深色文字。 */
+:root { /* 所有页面和 Element Plus 都从同一处读取颜色。 */
+  --brand-50: #CFFEEA; /* 品牌浅色 50。 */
+  --brand-100: #B6FEDF; /* 品牌浅色 100。 */
+  --brand-200: #84FDC9; /* 品牌浅色 200。 */
+  --brand-300: #52FCB3; /* 品牌浅色 300。 */
+  --brand-400: #20FB9D; /* 品牌中间色 400。 */
+  --brand-500: #04E484; /* 品牌中间色 500。 */
+  --brand-600: #03B267; /* 品牌主色 600。 */
+  --brand-700: #02804A; /* 深一档用于文字链接及按钮悬停。 */
+  --brand-800: #014E2D; /* 更深一档用于按钮按下。 */
+  --brand-900: #001C10; /* 最深品牌色用于强调文字。 */
+  --page-bg: #F4F7F6; /* 页面背景独立于品牌浅绿。 */
+  --surface: #FFFFFF; /* 卡片与输入框表面。 */
+  --surface-muted: #EEF2F0; /* 次级表面与禁用背景。 */
+  --surface-hover: #E8F6EE; /* 列表悬停背景。 */
+  --surface-selected: var(--brand-50); /* 列表选中背景。 */
+  --text-primary: #182B23; /* 正文与标题深色文字。 */
+  --text-secondary: #455D51; /* 辅助说明文字。 */
+  --text-disabled: #53665D; /* 禁用文字仍保持可辨识。 */
+  --border: #AABDB2; /* 普通边框。 */
+  --border-strong: #637A6B; /* 强调边框与禁用轮廓。 */
+  --focus: var(--brand-700); /* 焦点轮廓与品牌一致且可见。 */
+  --action-bg: var(--brand-600); /* 所有主按钮使用 #03b267。 */
+  --action-hover: var(--brand-700); /* 悬停比默认状态更深。 */
+  --action-active: var(--brand-800); /* 按下状态再深一档。 */
+  --action-text: var(--brand-900); /* 默认亮绿底使用深色字保证小字可读。 */
+  --action-hover-text: var(--surface); /* 深绿悬停与按下使用白字。 */
+  --disabled-bg: var(--surface-muted); /* 禁用背景不借用品牌色。 */
+  --disabled-border: var(--border); /* 禁用态仍有轮廓。 */
+  --risk-bg: #FCE9E5; /* 存在断货风险与品牌绿分离。 */
+  --risk-text: #922B20; /* 断货风险使用可读的红色文字。 */
+  --risk-border: #B74335; /* 断货风险边框。 */
+  --warning-bg: #FFF1D6; /* 库存偏紧使用琥珀色背景。 */
+  --warning-text: #745012; /* 库存偏紧使用深色文字。 */
+  --warning-border: #9A6514; /* 库存偏紧边框。 */
+  --error-bg: #F3E9FA; /* 数据异常使用紫色，避免混同断货风险。 */
+  --error-text: #69318A; /* 数据异常文字。 */
+  --error-border: #8743AC; /* 数据异常边框。 */
+  --success-bg: #E3F3EC; /* 成功确认另设语义色，不代表库存安全。 */
+  --success-text: #1A624A; /* 成功确认文字。 */
+  --success-border: #317B60; /* 成功确认边框。 */
+  --el-color-primary: var(--brand-600); /* Element Plus 的品牌基色保留 600 档。 */
+  --el-color-primary-light-3: var(--brand-500); /* 组件库浅色变体来自色阶。 */
+  --el-color-primary-light-5: var(--brand-300); /* 组件库较浅变体来自色阶。 */
+  --el-color-primary-light-7: var(--brand-200); /* 组件库浅色底层来自色阶。 */
+  --el-color-primary-light-8: var(--brand-100); /* 组件库再浅一层来自色阶。 */
+  --el-color-primary-light-9: var(--brand-50); /* 组件库最浅一层来自色阶。 */
+  --el-color-primary-dark-2: var(--brand-700); /* 组件库深色变体来自色阶。 */
+  --el-bg-color: var(--surface); /* 组件表面。 */
+  --el-bg-color-page: var(--page-bg); /* 组件页面背景。 */
+  --el-fill-color-light: var(--surface-muted); /* 组件轻背景。 */
+  --el-fill-color-blank: var(--surface); /* 组件透明输入区域改为实底。 */
+  --el-text-color-primary: var(--text-primary); /* 组件正文。 */
+  --el-text-color-regular: var(--text-secondary); /* 组件说明文字。 */
+  --el-text-color-placeholder: var(--text-disabled); /* 占位文字。 */
+  --el-text-color-disabled: var(--text-disabled); /* 组件禁用文字。 */
+  --el-border-color: var(--border); /* 组件基础边框。 */
+  --el-border-color-light: var(--border); /* 组件浅边框。 */
+  --el-border-color-hover: var(--border-strong); /* 组件悬停边框。 */
+  --el-disabled-bg-color: var(--disabled-bg); /* 组件禁用底色。 */
+  --el-disabled-text-color: var(--text-disabled); /* 组件禁用文字。 */
+  --el-disabled-border-color: var(--disabled-border); /* 组件禁用边框。 */
+  --el-color-danger: var(--risk-text); /* 危险提示不使用品牌绿。 */
+  --el-color-warning: var(--warning-text); /* 警告提示不使用品牌绿。 */
+  --el-color-success: var(--success-text); /* 成功提示有独立语义。 */
+} /* 变量区结束。 */
+/* 第二步：先设置可复用的表面与文字，组件样式只消费这些语义变量。 */
+* { box-sizing: border-box; } /* 宽度计算包含边框，避免窄屏整页溢出。 */
+html { font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; } /* 采用系统中文字体。 */
+body { margin: 0; color: var(--text-primary); background: var(--page-bg); } /* 页面使用语义色。 */
+label { font-size: 14px; } /* 所有标签文案统一 14 像素。 */
+button, input, textarea, select { font: inherit; } /* 表单字体与正文一致。 */
+select { appearance: none; -webkit-appearance: none; padding-right: 36px; background-color: var(--surface); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23455D51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px; cursor: pointer; } /* 统一替换原生下拉箭头，避免不同浏览器下箭头贴紧右边框。 */
+select:disabled { cursor: not-allowed; } /* 禁用态选择器保持不可点击反馈。 */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; } /* 键盘导航拥有明确焦点。 */
+.preview { width: min(1100px, 100%); margin: 0 auto; padding: 32px 20px 64px; } /* 预览居中且保留侧边距。 */
+.preview-header { margin-bottom: 28px; } /* 标题与正文分离。 */
+.eyebrow { color: var(--brand-700); font-weight: 700; letter-spacing: .08em; } /* 品牌标识使用深色文字。 */
+h1 { margin: 8px 0; font-size: clamp(1.6rem, 4vw, 2.4rem); } /* 标题在窄屏自动缩放。 */
+h2 { margin: 0 0 8px; font-size: 1.18rem; } /* 章节标题统一字号。 */
+p { margin: 8px 0; line-height: 1.65; } /* 正文行高保证阅读。 */
+.muted { color: var(--text-secondary); } /* 次要文字保留对比度。 */
+.panel { min-width: 0; margin: 0 0 18px; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); } /* 面板宽度可压缩。 */
+.stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; } /* 预览项自动换行。 */
+.field { display: grid; gap: 8px; width: min(320px, 100%); color: var(--text-primary); font-weight: 600; } /* 标签和输入框同组显示。 */
+.field .el-input { font-weight: 400; } /* 输入内容不继承标签的粗体。 */
+.field-error { color: var(--risk-text); font-size: .9rem; } /* 表单错误文字不单靠边框。 */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 16px; } /* 色阶按屏幕宽度换行。 */
+.swatch { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); } /* 色阶说明位于白色表面。 */
+.swatch-color { height: 52px; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--swatch); } /* 色样读取指定的品牌变量。 */
+.swatch span { display: block; margin-top: 8px; color: var(--text-primary); font-size: .85rem; } /* 色值说明用深色文字。 */
+/* 第三步：覆盖实际用到的 Element Plus 状态；亮绿主按钮使用深色文字。 */
+.el-button--primary:not(.is-disabled) { --el-button-bg-color: var(--action-bg); --el-button-border-color: var(--action-bg); --el-button-text-color: var(--action-text); --el-button-hover-bg-color: var(--action-hover); --el-button-hover-border-color: var(--action-hover); --el-button-hover-text-color: var(--action-hover-text); --el-button-active-bg-color: var(--action-active); --el-button-active-border-color: var(--action-active); --el-button-active-text-color: var(--action-hover-text); } /* 所有主按钮默认用品牌 600，悬停及按下保持对比度。 */
+.el-button--primary.is-disabled { --el-button-disabled-bg-color: var(--disabled-bg); --el-button-disabled-border-color: var(--disabled-border); --el-button-disabled-text-color: var(--text-disabled); } /* 禁用主按钮改用中性色。 */
+.el-button:not(.el-button--primary):not(.is-text) { --el-button-bg-color: var(--surface); --el-button-text-color: var(--text-primary); --el-button-border-color: var(--border-strong); --el-button-hover-bg-color: var(--surface-hover); --el-button-hover-text-color: var(--brand-800); --el-button-hover-border-color: var(--brand-700); } /* 次级按钮与悬停态使用深色字。 */
+.el-button.is-text:not(.is-disabled) { --el-button-text-color: var(--brand-700); --el-button-hover-text-color: var(--brand-800); --el-button-hover-bg-color: var(--surface-hover); --el-button-active-text-color: var(--brand-900); } /* 文字按钮不使用低对比度 600。 */
+.el-button.is-disabled, .el-button.is-disabled:hover { color: var(--text-disabled); background: var(--disabled-bg); border-color: var(--disabled-border); } /* 禁用按钮覆盖库默认浅色。 */
+.el-button.is-text.is-disabled { background: transparent; } /* 禁用文字按钮保留无底色外观。 */
+.el-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; } /* 按钮键盘焦点独立于悬停。 */
+.el-input { --el-input-bg-color: var(--surface); --el-input-text-color: var(--text-primary); --el-input-border-color: var(--border); --el-input-hover-border-color: var(--border-strong); --el-input-focus-border-color: var(--focus); } /* 输入框读取语义变量。 */
+.el-input__wrapper:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; } /* 输入框内部获得焦点时显示轮廓。 */
+.el-input.is-disabled .el-input__wrapper { background: var(--disabled-bg); box-shadow: 0 0 0 1px var(--disabled-border) inset; } /* 禁用输入框仍可辨识。 */
+.el-input.is-disabled .el-input__inner { -webkit-text-fill-color: var(--text-disabled); color: var(--text-disabled); } /* Safari 与其他浏览器均显示禁用字。 */
+.el-input.has-error .el-input__wrapper { box-shadow: 0 0 0 1px var(--risk-border) inset; } /* 错误输入框用风险边框。 */
+.el-input.has-error .el-input__wrapper:focus-within { outline-color: var(--risk-border); } /* 错误输入框聚焦时保留错误信息。 */
+.status-tag.el-tag { font-weight: 700; border-radius: 6px; } /* 状态标签同时展示图形和文字。 */
+.status-tag--risk.el-tag { --el-tag-bg-color: var(--risk-bg); --el-tag-border-color: var(--risk-border); --el-tag-text-color: var(--risk-text); } /* 断货风险独立红色语义。 */
+.status-tag--warning.el-tag { --el-tag-bg-color: var(--warning-bg); --el-tag-border-color: var(--warning-border); --el-tag-text-color: var(--warning-text); } /* 库存偏紧独立琥珀色语义。 */
+.status-tag--error.el-tag { --el-tag-bg-color: var(--error-bg); --el-tag-border-color: var(--error-border); --el-tag-text-color: var(--error-text); } /* 数据异常独立紫色语义。 */
+.status-tag--success.el-tag { --el-tag-bg-color: var(--success-bg); --el-tag-border-color: var(--success-border); --el-tag-text-color: var(--success-text); } /* 成功确认独立绿色语义。 */
+.table-wrap { max-width: 100%; margin-top: 16px; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; } /* 只允许表格内部水平滚动。 */
+.el-table { --el-table-bg-color: var(--surface); --el-table-tr-bg-color: var(--surface); --el-table-header-bg-color: #F7FAF8; --el-table-text-color: var(--text-primary); --el-table-header-text-color: var(--text-primary); --el-table-border-color: var(--border); --el-table-row-hover-bg-color: var(--surface-hover); width: 100%; } /* 表头统一使用浅底，正文与悬停仍走语义色。 */
+.el-table .selected-row > td.el-table__cell { background: var(--surface-selected); } /* 选中态固定浅绿底。 */
+.el-table .selected-row > td.el-table__cell:first-child { box-shadow: inset 4px 0 var(--brand-700); } /* 选中态另加左侧标记，不单靠背景。 */
+.el-table .selected-row:hover > td.el-table__cell { background: var(--surface-selected); } /* 选中行悬停时不丢失选中反馈。 */
+.el-table .el-table__row:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; } /* 可聚焦表格行有焦点轮廓。 */
+.empty-table { padding: 24px; text-align: center; color: var(--text-secondary); } /* 空表格说明及下一步操作。 */
+@media (max-width: 600px) { .preview { padding: 20px 16px 48px; } .panel { padding: 16px; } .field { width: 100%; } } /* 窄屏保留 16 像素边距。 */

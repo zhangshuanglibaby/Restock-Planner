@@ -1,0 +1,2 @@
+transit_id,sku_code,units,expected_arrival_date,transit_status
+TR-V3-off-rescue-30,DEMO-BASE,30,2026-11-22,confirmed
